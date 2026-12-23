@@ -1,0 +1,20 @@
+body{margin:auto;color:#332d28;background:#f5f2ec;font:16px/1.85 "Yu Gothic",sans-serif}
+#container{max-width:980px;margin:auto;background:white}
+#header{background:#302924;color:#fff9ed;padding:24px 5%;font-size:14px}
+h1,h2{font-family:"Yu Mincho",serif;line-height:1.55}
+#header a{color:inherit;text-decoration:none}
+#content{padding:4%;display:grid;grid-template-columns:minmax(0,1fr) 24%;gap:4%}
+a{color:#72421f;text-underline-offset:4px}
+a:hover{color:#ad3717}
+ul,ol,dd{list-style:none;margin:0;padding:0}
+time,.state{display:block;font-size:14px;color:#756656}
+.archive li,#side li{padding:1em 0;border-bottom:1px solid #ddd4c9}
+.archive a{display:block;font-weight:bold}
+#side{font-size:14px}
+#side dt{border-bottom:2px solid #86684d;font-weight:bold}
+#side time{font-size:12px}
+.entry{overflow-wrap:anywhere}
+img{max-width:100%;height:auto!important}
+.clear{display:none}
+#page_area{text-align:right;grid-column:1/-1}
+@media(max-width:750px){#content{display:block}#side{display:none}h2{font-size:21px}.entry_navi{font-size:14px}#page_area{margin-top:2em}}
