@@ -1,0 +1,403 @@
+* {
+margin: 0;
+padding: 0;
+}
+
+html {
+	color			: #333;
+	font			: small/1.5em "ヒラギノ角ゴ Pro W3", "ＭＳ Ｐゴシック", "Osaka", "Verdana", sans-serif;
+}
+
+body {
+	background:url(template/all_bg.gif) repeat-x;
+}
+
+
+/* =================================== */
+/* レイアウトの設定 */
+/* =================================== */
+
+/* 全体を囲うblock */
+
+#wrapper_body {
+	padding:35px 0;
+}
+
+#wrapper {
+	width: 740px;
+	margin: 0 auto;
+	background: #FFF url(template/wrapper_bg.gif) repeat-y;
+}
+
+#header {
+	height:160px;
+	background: #FFF url(template/header.gif) no-repeat;
+	color:#FFF;
+}
+
+/* #main,#side用のblock */
+#content {
+	width: 710px;
+	margin: 0 auto;
+}
+
+#content #main {
+	float:left;
+	width: 495px;
+}
+
+#content #side {
+	float:right;
+	width: 200px;
+	background: #FFF url(template/side_bg.gif) repeat-y;
+}
+
+/*ページ送り*/
+#page_area {
+	margin:10px 0 0 0;
+}
+
+
+/* フッター */
+address {
+	padding: 5px 0 0 0;
+	margin: 5px 15px 0;
+	border-top:1px solid #ECECEC;
+	text-align:center;
+	font : 80%/1.5em "Trebuchet MS", Trebuchet;
+	font-weight: bolder;
+	font-style:normal;
+	color:#666;
+}
+
+/*フッター画像*/
+#footer {
+	height:20px;
+	background: #FFF url(template/footer.gif) no-repeat;
+}
+
+
+/* =================================== */
+/* リンクカラーの設定 */
+/* =================================== */
+
+/* 全般 */
+a 			{ color: #2A2666; text-decoration: underline; }
+a:link		{ color: #2A2666; text-decoration: underline; }
+a:visited	{ color: #2A2666; text-decoration: underline; }
+a:active	{ color: #2A2666; text-decoration: none; }
+a:hover		{ color: #FFF; text-decoration: none; background:#CCC;}
+
+/* ヘッダー */
+#header a 			{ color: #FFF; text-decoration: none; }
+#header a:link		{ color: #FFF; text-decoration: none; }
+#header a:visited	{ color: #FFF; text-decoration: none; }
+#header a:active	{ color: #FFF; text-decoration: none; }
+#header a:hover		{ color: #FFF; text-decoration: none; background:none; }
+
+/* サイドコンテンツ */
+#side a 			{ color: #2A2666; text-decoration: none; }
+#side a:link		{ color: #2A2666; text-decoration: none; }
+#side a:visited		{ color: #2A2666; text-decoration: none; }
+#side a:active		{ color: #2A2666; text-decoration: none; }
+#side a:hover		{ color: #FFF; text-decoration: none; background:#CCC;}
+
+/* カレンダーcell */
+.calendar .cell a 					{ color: #2A2666; text-decoration: none; background:#EFEFEF; display:block; height:100%; padding:0.55em 0 0 0;}
+.calendar .cell a:link			{ color: #2A2666; text-decoration: none; }
+.calendar .cell a:visited		{ color: #2A2666; text-decoration: none; }
+.calendar .cell a:active		{ color: #2A2666; text-decoration: underline; }
+.calendar .cell a:hover			{ color: #26CFFF; text-decoration: underline; }
+
+/* =================================== */
+/* 装飾の設定 */
+/* =================================== */
+
+blockquote {
+	border: 1px dotted #CCC;
+	padding:0.2em;
+	margin:10px;
+}
+
+.left {
+	float: left;
+}
+
+.right {
+	float: right;
+}
+
+.clear {
+	clear			: both;
+	font			: 0/0 sans-serif;
+}
+
+.submit {
+
+}
+
+
+/* =================================== */
+/* #header */
+/* =================================== */
+#header h1 {
+	padding: 65px 0 0 25px;
+	font-family : "arial";
+	font-size:large;
+}
+
+#header p {
+	margin: 5px 0 0 25px;
+}
+
+
+
+
+/* =================================== */
+/* #main */
+/* =================================== */
+
+/*エントリーナビゲーション*/
+#main .entry_navi{
+	margin:0 0 10px 0;
+	padding-top:20px;
+	text-align:center;
+}
+
+/* エントリー部分全体 */
+#main .entry_area {
+	width:495px;
+	padding-top:20px;
+}
+
+/* エントリータイトル */
+#main h2 {
+	font-size:medium;
+	padding-left:30px;
+	padding-top:10px;
+	padding-bottom:10px;
+	background:url(template/entry_head.gif) no-repeat;
+	background-position:left;
+}
+
+/* エントリー時刻 */
+#main .entry_date {
+	padding: 5px;
+}
+
+/* エントリー本文 */
+#main .entry {
+margin:10px 0px;
+}
+
+/* エントリー情報 */
+#main ul.state li {
+	display:inline;
+	border-left:1px solid #666;
+	padding-left:5px;
+	font-size:0.8em;
+}
+
+
+/*コメント、TB、プロフィールタイトル*/
+dl#com_area dt.title,
+dl#com_form dt.title,
+dl#tb_form dt.title,
+dl#tb_area dt.title,
+dl#profile_area dt.title {
+	border-bottom:1px solid #EFEFEF;
+	margin: 0 0 10px 0;
+	font-weight:bolder;
+}
+
+/* コメント本文 */
+.com_desc {
+	padding: 0 10px;
+}
+
+/* コメントユーザー情報 */
+dl#com_area dd {
+	padding:5px 10px;
+	margin: 5px 0 15px 0;
+	border-bottom:1px solid #EFEFEF;
+	text-align:right;
+	font-size:0.8em;
+}
+
+dl#com_area dd ul {
+	list-style-type:none;
+}
+
+dl#com_area dd li {
+	display:inline;
+	border-left:1px solid #666;
+	padding-left:5px;
+}
+
+
+/* コメントフォーム */
+dl#com_form dd {
+padding: 0 10px 10px;
+}
+
+dl#com_form dd input.input {
+border-left:1px solid #CCC;
+border-top:1px solid #CCC;
+border-right:1px solid #EFEFEF;
+border-bottom:1px solid #EFEFEF;
+padding: 1px 0;
+width:200px;
+}
+
+/* コメントフォーム textarea */
+dl#com_form dd textarea {
+border:1px solid #CCC;
+width:300px;
+margin: 0 0 10px 0;
+}
+
+
+/* TBフォーム */
+dl#tb_form dd {
+	padding: 0 10px 10px;
+}
+
+dl#tb_form dd input.input {
+border-left:1px solid #CCC;
+border-top:1px solid #CCC;
+border-right:1px solid #EFEFEF;
+border-bottom:1px solid #EFEFEF;
+padding: 1px 0;
+width:300px;
+}
+
+/* TBタイトル */
+dl#tb_area dt.tb_title {
+	padding: 0 10px;
+}
+
+/* TB本文 */
+dl#tb_area dd {
+	padding: 0 10px;
+}
+
+
+/* TBユーザー情報 */
+dl#tb_area dd.tb_state {
+	padding:5px 10px;
+	margin: 5px 0 15px 0;
+	text-align:right;
+	font-size:0.8em;
+}
+
+.tb_state ul {
+	list-style-type:none;
+}
+
+.tb_state li {
+	display:inline;
+	border-left:1px solid #666;
+	padding-left:5px;
+}
+
+
+
+
+/* =================================== */
+/* サイドコンテンツ */
+/* =================================== */
+
+/*サイドコンテンツヘッダー画像*/
+#side .side_header {
+position:relative; top:-45px;
+	padding:10px 15px 0 15px;
+	background: url(template/side_header.gif) no-repeat;
+}
+
+
+/*サイドコンテンツフッター画像*/
+#side .side_footer {
+	height:30px;
+	background: url(template/side_bottomgif.gif) no-repeat;
+}
+
+#side dl {
+	margin-bottom:20px;
+}
+
+/* サイドタイトル */
+#side dt {
+	padding-left:15px;
+	background:url(template/side_list.gif) no-repeat;
+	background-position:left;
+	font-family:"Trebuchet MS", Trebuchet;
+	font-weight:bolder;
+	}
+	
+#side dd{
+	padding:5px 0 0 0;
+	background:url(template/dd.gif) no-repeat;
+	line-height: 1.2em;
+}
+
+#side ul {
+	margin-left:4px;
+	list-style-type:none;
+	}
+
+#side li {
+	margin: 3px 0 0 0;
+	padding-left:8px;
+	background:url(template/side_disc.gif) no-repeat 0 8px;
+	}
+
+/* サイト内検索 */
+#side input.search {
+	border-left:1px solid #CCC;
+	border-top:1px solid #CCC;
+	border-right:1px solid #EFEFEF;
+	border-bottom:1px solid #EFEFEF;
+	padding: 1px 0;
+	margin-bottom:5px;
+}
+
+/*カレンダー*/
+.calendar {
+	font-size: 0.8em;
+}
+
+.calendar_month {
+font-family: "Verdana";
+
+color: #666666;
+}
+
+
+.cell {
+border-left:1px solid #CCC;
+border-top:1px solid #CCC;
+border-right:1px solid #EFEFEF;
+border-bottom:1px solid #EFEFEF;
+width: 22px;
+height: 20px;
+background:#FCFCFC;
+text-align:center;
+vertical-align:middle;
+}
+
+
+/* =================================== */
+/* ページ送り */
+/* =================================== */
+
+
+#page_area .page_navi {
+	float:left;
+	width:345px;
+	}
+
+#page_area .page_top {
+	float:right;
+	width:150px;
+	text-align:right;
+}

@@ -1,20 +1,83 @@
-body{margin:auto;color:#332d28;background:#f5f2ec;font:16px/1.85 "Yu Gothic",sans-serif}
-#container{max-width:980px;margin:auto;background:white}
-#header{background:#302924;color:#fff9ed;padding:24px 5%;font-size:14px}
-h1,h2{font-family:"Yu Mincho",serif;line-height:1.55}
-#header a{color:inherit;text-decoration:none}
-#content{padding:4%;display:grid;grid-template-columns:minmax(0,1fr) 24%;gap:4%}
-a{color:#72421f;text-underline-offset:4px}
-a:hover{color:#ad3717}
-ul,ol,dd{list-style:none;margin:0;padding:0}
-time,.state{display:block;font-size:14px;color:#756656}
-.archive li,#side li{padding:1em 0;border-bottom:1px solid #ddd4c9}
-.archive a{display:block;font-weight:bold}
-#side{font-size:14px}
-#side dt{border-bottom:2px solid #86684d;font-weight:bold}
-#side time{font-size:12px}
-.entry{overflow-wrap:anywhere}
-img{max-width:100%;height:auto!important}
-.clear{display:none}
-#page_area{text-align:right;grid-column:1/-1}
-@media(max-width:750px){#content{display:block}#side{display:none}h2{font-size:21px}.entry_navi{font-size:14px}#page_area{margin-top:2em}}
+@import url("jm_style.css") (min-width: 751px);
+
+.entry {overflow-wrap:anywhere}
+img {max-width:100%;height:auto!important}
+
+@media (min-width:751px) {
+  body {padding:35px 0}
+  #header p {max-width:480px}
+  .archive {list-style:none}
+  .archive li {padding:10px 0;border-bottom:1px solid #ececec}
+  .archive time, #side time {display:block;font-size:0.85em;color:#666}
+  .archive a {font-weight:bold}
+  #side li {overflow-wrap:anywhere}
+}
+
+/* JUGEM smartphone layout */
+@media (max-width:750px) {
+  #header a {color:inherit;text-decoration:none}
+  .clear {display:none}
+  .state,.archive {list-style:none}
+  .archive a {display:block;font-weight:bold}
+  .archive li {border-bottom:1px solid #ccc}
+  .archive time {display:block}
+  #page_area {text-align:right}
+  body, #container {
+    background:#000;
+    color:#000;
+    font-family:"HiraKakuProN-W3","Hiragino Kaku Gothic ProN",sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  body, div, h1, h2, ul, li, p, nav {
+    margin:0;
+    padding:0;
+    line-height:140%;
+    word-break:break-all;
+  }
+  #header {
+    padding:10px 0;
+    background:linear-gradient(#000,#9d9d9d);
+    text-align:center;
+    font-size:16px;
+    color:#fff;
+  }
+  h1, h2 {font-family:inherit}
+  h1 {font-size:18px;text-shadow:1px 1px rgba(0,0,0,.3)}
+  #header p {display:inline;font-size:14px}
+  #content {display:block;padding:0}
+  #side {display:none}
+  .entry_area {
+    display:flex;
+    flex-direction:column;
+    margin:9px 9px 16px;
+    padding:5px;
+    border:1px solid #999;
+    border-radius:8px;
+    background:#fff;
+    font-size:15px;
+  }
+  h2 {
+    font-size:14px;
+    border-left:10px solid #000;
+    padding-left:5px;
+    margin-bottom:3px;
+  }
+  .state {order:1;font-size:12px;color:#666;text-align:right;margin-top:8px}
+  .entry_navi {
+    background:linear-gradient(#555,#111);
+    text-align:center;
+    font-size:13px;
+    color:#aaa;
+  }
+  .entry_navi a, #page_area a {
+    display:inline-block;
+    padding:11px 3px;
+    color:#fff;
+    text-decoration:none;
+  }
+  #page_area {font-size:13px;padding-right:9px}
+  .archive li {padding:10px 5px;border-color:#ccc}
+  .archive li:last-child {border:0}
+  .archive time {color:#666;font-size:12px}
+  .archive a {color:#000;text-decoration:none}
+}
