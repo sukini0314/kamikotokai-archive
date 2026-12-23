@@ -15,7 +15,8 @@ for link in index.select('.archive a'):
     title = page.select_one('h2').get_text(strip=True)
     if title != link.get_text(strip=True):
         raise ValueError(file)
-    text = '\n'.join(e.get_text().strip() for e in page.select('.entry')).strip()
+    text = '\n'.join(''.join(str(s) for s in e.find_all(string=True)).strip()
+                     for e in page.select('.entry')).strip()
     if not text:
         raise ValueError(file)
     records[file] = text

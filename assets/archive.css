@@ -20,6 +20,9 @@
 .archive p {margin-top:5px;color:#444;overflow-wrap:anywhere}
 .archive mark {background:#fff198;color:#111}
 .archive {padding:0;margin:0}
+.pager:not([hidden]) {display:flex;justify-content:center;gap:8px;margin:16px 0}
+.pager button,.pager select {background:white;border:1px solid #aaa;border-radius:4px;font-size:14px;padding:6px;min-height:42px}
+.pager button:enabled,.pager select {color:#2a2666;cursor:pointer}
 @media(max-width:365px){#hits{width:100%}}
 img {max-width:100%;height:auto!important}
 

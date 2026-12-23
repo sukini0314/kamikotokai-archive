@@ -4,6 +4,37 @@
   const {q, order} = form.elements;
   const saved = new URLSearchParams(location.hash.slice(1));
   const initial = new Set(saved.getAll('period'));
+  const pageSize = 30;
+  let page = Number.parseInt(saved.get('page'),10) || 1;
+  const pager = document.createElement('nav');
+  pager.className = 'pager';
+  pager.setAttribute('aria-label','記事一覧のページ');
+  list.after(pager);
+  function changePage(number) {
+    page = number;
+    render();
+    form.scrollIntoView({block:'start'});
+    list.querySelector('a')?.focus({preventScroll:true});
+  }
+  function showPager(pages) {
+    pager.replaceChildren();
+    pager.hidden = pages < 2;
+    if (pager.hidden) return;
+    const previous = document.createElement('button');
+    previous.textContent = '← 前へ';
+    previous.disabled = page === 1;
+    previous.onclick = () => changePage(page-1);
+    const next = document.createElement('button');
+    next.textContent = '次へ →';
+    next.disabled = page === pages;
+    next.onclick = () => changePage(page+1);
+    const jump = document.createElement('select');
+    jump.setAttribute('aria-label','ページを選択');
+    for (let i=1; i<=pages; i++) jump.add(new Option(i+' / '+pages,i));
+    jump.value = page;
+    jump.onchange = () => changePage(Number(jump.value));
+    pager.append(previous,jump,next);
+  }
   const normalize = s => s.normalize('NFKC').toLowerCase();
   const dates = new Map();
   function count(map, key) {
@@ -47,6 +78,7 @@
   }
   document.querySelector('#clear-periods').onclick = () => {
     for (const {months} of groups) months.forEach(m => m.checked = false);
+    page = 1;
     render();
   };
   function render() {
@@ -64,11 +96,15 @@
     document.querySelector('#selected-periods').textContent = labels.length > 3
       ? labels.length+'か月を選択中' : labels.join('、') || 'すべての年月';
     const words = normalize(q.value).split(/\s+/).filter(Boolean);
+    const matches = posts.filter(({date,title,body}) =>
+      (!selected.size || selected.has(date.slice(0,7))) &&
+      words.every(w => title.includes(w) || body.includes(w)));
+    if (order.value === 'asc') matches.reverse();
+    const n = matches.length;
+    const pages = Math.ceil(n/pageSize);
+    page = Math.max(1,Math.min(pages,page));
     const fragment = document.createDocumentFragment();
-    for (const post of order.value === 'asc' ? [...posts].reverse() : posts) {
-      const {li,date,title,body} = post;
-      if (selected.size && !selected.has(date.slice(0,7))) continue;
-      if (!words.every(w => title.includes(w) || body.includes(w))) continue;
+    for (const {li,body} of matches.slice((page-1)*pageSize,page*pageSize)) {
       li.querySelector('p')?.remove();
       const word = words.find(w => body.includes(w));
       if (word) {
@@ -81,10 +117,11 @@
       }
       fragment.append(li);
     }
-    const n = fragment.childElementCount;
     list.replaceChildren(fragment);
+    showPager(pages);
     document.querySelector('#hits').textContent = n ? n+'件 / 全'+posts.length+'件' : '該当する記事がありません';
     const params = new URLSearchParams(new FormData(form));
+    if (page > 1) params.set('page',page);
     for (const key of ['q','period','order']) if (!params.get(key)) params.delete(key);
     const hash = params.toString();
     history.replaceState(null,'',location.href.split('#')[0]+(hash?'#'+hash:''));
@@ -95,12 +132,13 @@
   }
   let timer;
   form.oninput = event => {
+    page = 1;
     clearTimeout(timer);
     if (event.target === q) timer = setTimeout(render,120);
     else render();
   };
   form.onsubmit = e => {e.preventDefault();render()};
-  form.onreset = () => setTimeout(render,0);
+  form.onreset = () => {page = 1; setTimeout(render,0)};
   form.hidden = false;
   render();
 })();

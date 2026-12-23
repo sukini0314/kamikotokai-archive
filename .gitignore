@@ -1,3 +1,4 @@
 /.archive-cache/
 /.archive-tools/
 /blog-archive-latest3.zip
+/__pycache__/
