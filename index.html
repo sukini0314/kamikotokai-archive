@@ -12,12 +12,14 @@
 <div id="content"><main id="main"><div class="entry_area"><h2>記事一覧</h2>
 <form id="filters" role="search" hidden>
   <input type="search" name="q" aria-label="タイトルと本文を検索" placeholder="タイトル・本文を検索（空白で複数指定）">
-  <div class="choices">
-    <label>年月<select name="period"><option value="">すべての年月</option></select></label>
-    <label>並び順<select name="order"><option value="">新しい順</option><option value="asc">古い順</option></select></label>
-  </div>
+  <details id="periods">
+    <summary>年月（複数選択）<span id="selected-periods"></span></summary>
+    <div id="years"></div>
+    <button type="button" id="clear-periods">年月の選択を解除</button>
+  </details>
   <div class="sorting">
     <output id="hits" aria-live="polite"></output>
+    <select name="order" aria-label="並び順"><option value="">新しい順</option><option value="asc">古い順</option></select>
     <button type="reset">リセット</button>
   </div>
 </form>

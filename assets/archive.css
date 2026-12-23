@@ -5,16 +5,22 @@
 #filters input,#filters select,#filters button {box-sizing:border-box;background:white;color:#222;border:1px solid #aaa;border-radius:4px;padding:6px;min-height:38px;font-size:14px}
 #filters input {width:100%;font-size:16px}
 #filters input::placeholder {font-size:13px}
-#filters .choices {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
-#filters label {min-width:0}
-#filters label select {display:block;width:100%;margin-top:3px}
+#periods {margin:9px 0;background:white;border:1px solid #aaa;border-radius:4px;padding:0 8px}
+#periods summary {cursor:pointer;padding:10px 0}
+#selected-periods {display:block;color:#555;word-break:normal}
+#years {max-height:40vh;overflow:auto}
+#years section {border-top:1px solid #ddd;padding:4px 0}
+#years label {display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:40px;padding-right:8px}
+#years section>label {font-weight:bold}
+#years input {width:18px;height:18px;min-height:0;padding:0;margin:0}
+#clear-periods {margin:6px 0}
 #filters .sorting {display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 #hits {margin-right:auto}
 #filters button {cursor:pointer}
 .archive p {margin-top:5px;color:#444;overflow-wrap:anywhere}
 .archive mark {background:#fff198;color:#111}
 .archive {padding:0;margin:0}
-@media(max-width:365px){#hits{width:100%}#filters .choices{grid-template-columns:1fr}}
+@media(max-width:365px){#hits{width:100%}}
 img {max-width:100%;height:auto!important}
 
 @media (min-width:751px) {
