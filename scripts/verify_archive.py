@@ -33,8 +33,14 @@ def verify_index(root, rows):
                 last=(len(rows)+29)//30
                 p.select_option('.pager select',str(last))
                 assert links()==expected[(last-1)*30:]
-            p.select_option('[name=order]','asc')
+            toggle = p.locator('#toggle-order')
+            toggle.click()
+            assert toggle.inner_text() == '↑ 古い順'
             assert links()==expected[::-1][:30]
+            toggle.click()
+            assert toggle.inner_text() == '↓ 新しい順'
+            assert links()==expected[:30]
+            toggle.click()
             p.click('#periods summary')
             for period in periods:
                 p.check(f'input[value="{period}"]')

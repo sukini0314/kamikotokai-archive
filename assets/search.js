@@ -1,8 +1,15 @@
 (() => {
   const form = document.querySelector('#filters');
   const list = document.querySelector('.archive');
-  const {q, order} = form.elements;
+  const {q} = form.elements;
+  const order = document.querySelector('#toggle-order');
   const saved = new URLSearchParams(location.hash.slice(1));
+  let ascending = saved.get('order') === 'asc';
+  order.onclick = () => {
+    ascending = !ascending;
+    page = 1;
+    render();
+  };
   const initial = new Set(saved.getAll('period'));
   const pageSize = 30;
   let page = Number.parseInt(saved.get('page'),10) || 1;
@@ -99,7 +106,9 @@
     const matches = posts.filter(({date,title,body}) =>
       (!selected.size || selected.has(date.slice(0,7))) &&
       words.every(w => title.includes(w) || body.includes(w)));
-    if (order.value === 'asc') matches.reverse();
+    order.textContent = ascending ? '↑ 古い順' : '↓ 新しい順';
+    order.title = ascending ? '新しい順に切り替える' : '古い順に切り替える';
+    if (ascending) matches.reverse();
     const n = matches.length;
     const pages = Math.ceil(n/pageSize);
     page = Math.max(1,Math.min(pages,page));
@@ -122,14 +131,12 @@
     document.querySelector('#hits').textContent = n ? n+'件 / 全'+posts.length+'件' : '該当する記事がありません';
     const params = new URLSearchParams(new FormData(form));
     if (page > 1) params.set('page',page);
-    for (const key of ['q','period','order']) if (!params.get(key)) params.delete(key);
+    if (ascending) params.set('order','asc');
+    for (const key of ['q','period']) if (!params.get(key)) params.delete(key);
     const hash = params.toString();
     history.replaceState(null,'',location.href.split('#')[0]+(hash?'#'+hash:''));
   }
-  for (const field of [q,order]) {
-    field.value = saved.get(field.name) || '';
-    if (field.selectedIndex === -1) field.selectedIndex = 0;
-  }
+  q.value = saved.get('q') || '';
   let timer;
   form.oninput = event => {
     page = 1;
@@ -138,7 +145,7 @@
     else render();
   };
   form.onsubmit = e => {e.preventDefault();render()};
-  form.onreset = () => {page = 1; setTimeout(render,0)};
+  form.onreset = () => {ascending = false; page = 1; setTimeout(render,0)};
   form.hidden = false;
   render();
 })();

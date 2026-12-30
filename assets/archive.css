@@ -10,8 +10,9 @@
 #selected-periods {display:block;color:#555;word-break:normal}
 #years {max-height:40vh;overflow:auto}
 #years section {border-top:1px solid #ddd;padding:4px 0}
-#years label {display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:40px;padding-right:8px}
+#years label {display:flex;align-items:center;gap:6px;cursor:pointer;min-height:40px}
 #years section>label {font-weight:bold}
+#years section>div {padding-left:24px}
 #years input {width:18px;height:18px;min-height:0;padding:0;margin:0}
 #clear-periods {margin:6px 0}
 #filters .sorting {display:flex;align-items:center;flex-wrap:wrap;gap:6px}
