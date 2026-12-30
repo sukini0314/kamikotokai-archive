@@ -105,7 +105,7 @@ def generate(rows,root):
         for ref in re.findall(r'(?:src|href)="([^"]+)"',html):
             if ref=='#top':
                 continue
-            ref=posixpath.normpath(posixpath.join(posixpath.dirname(name),ref))
+            ref=posixpath.normpath(posixpath.join(posixpath.dirname(name),urlsplit(ref).path))
             if ref not in output and ref!='assets/search-data.js' and not (ref.startswith('assets/') and (root/ref).is_file()):
                 raise ValueError((name,ref))
     write(root/'assets/search-data.js','const archiveData = '+json.dumps(data,ensure_ascii=False,indent=2)+';\n')

@@ -50,11 +50,11 @@
   const posts = [...list.children].map(li => {
     const link = li.querySelector('a');
     const date = li.querySelector('time').dateTime;
-    const body = archiveData[link.getAttribute('href')];
+    const path = link.getAttribute('href');
     const title = normalize(link.textContent);
     count(dates, date.slice(0,4));
     count(dates, date.slice(0,7));
-    return {li, date, title, body: normalize(body)};
+    return {li, date, title, path, body: ''};
   }).sort((a,b) => b.date.localeCompare(a.date));
   const groups = [];
   function checkbox(parent, key, text) {
@@ -88,6 +88,8 @@
     page = 1;
     render();
   };
+  const status = document.querySelector('#search-status');
+  let fullText = 'loading';
   function render() {
     const selected = new Set();
     const labels = [];
@@ -103,6 +105,10 @@
     document.querySelector('#selected-periods').textContent = labels.length > 3
       ? labels.length+'か月を選択中' : labels.join('、') || 'すべての年月';
     const words = normalize(q.value).split(/\s+/).filter(Boolean);
+    status.hidden = fullText === 'ready' || (!words.length && fullText === 'loading');
+    status.textContent = fullText === 'loading'
+      ? '本文データを読み込み中です。先にタイトルの検索結果を表示しています。'
+      : '本文データを読み込めませんでした。タイトルのみ検索できます。';
     const matches = posts.filter(({date,title,body}) =>
       (!selected.size || selected.has(date.slice(0,7))) &&
       words.every(w => title.includes(w) || body.includes(w)));
@@ -111,9 +117,11 @@
     if (ascending) matches.reverse();
     const n = matches.length;
     const pages = Math.ceil(n/pageSize);
-    page = Math.max(1,Math.min(pages,page));
+    const pending = words.length && fullText === 'loading';
+    if (!pending) page = Math.max(1,Math.min(pages,page));
+    const visiblePage = pending ? 1 : page;
     const fragment = document.createDocumentFragment();
-    for (const {li,body} of matches.slice((page-1)*pageSize,page*pageSize)) {
+    for (const {li,body} of matches.slice((visiblePage-1)*pageSize,visiblePage*pageSize)) {
       li.querySelector('p')?.remove();
       const word = words.find(w => body.includes(w));
       if (word) {
@@ -127,7 +135,7 @@
       fragment.append(li);
     }
     list.replaceChildren(fragment);
-    showPager(pages);
+    showPager(pending ? 0 : pages);
     document.querySelector('#hits').textContent = n ? n+'件 / 全'+posts.length+'件' : '該当する記事がありません';
     const params = new URLSearchParams(new FormData(form));
     if (page > 1) params.set('page',page);
@@ -146,6 +154,19 @@
   };
   form.onsubmit = e => {e.preventDefault();render()};
   form.onreset = () => {ascending = false; page = 1; setTimeout(render,0)};
-  form.hidden = false;
   render();
+  // Keep date filters and sorting independent of the large full-text file.
+  const data = document.createElement('script');
+  data.src = 'assets/search-data.js?v=20261230-2';
+  data.onload = data.onerror = () => {
+    const index = typeof archiveData === 'object' && archiveData;
+    if (index && posts.every(post => typeof index[post.path] === 'string')) {
+      for (const post of posts) post.body = normalize(index[post.path]);
+      fullText = 'ready';
+    } else {
+      fullText = 'failed';
+    }
+    render();
+  };
+  document.head.append(data);
 })();
